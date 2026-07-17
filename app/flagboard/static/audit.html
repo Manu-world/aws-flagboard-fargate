@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audit log — FlagBoard</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Audit log</h1>
+      <p class="muted">Who changed what, and when</p>
+    </div>
+    <nav>
+      <a href="/">Flags</a>
+      <button id="logout" class="ghost">Logout</button>
+    </nav>
+  </header>
+  <main class="card">
+    <form id="filters" class="row">
+      <input name="flag_key" placeholder="flag key" />
+      <input name="environment_key" placeholder="environment key" />
+      <button type="submit">Filter</button>
+    </form>
+    <div id="audit"></div>
+  </main>
+  <script src="/static/audit.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlagBoard</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>FlagBoard</h1>
+      <p class="muted" id="who"></p>
+    </div>
+    <nav>
+      <a href="/audit">Audit log</a>
+      <button id="logout" class="ghost">Logout</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <h2>Create flag</h2>
+      <form id="create-flag" class="row">
+        <input name="key" placeholder="flag-key" required />
+        <input name="description" placeholder="Description" />
+        <button type="submit">Add</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Flags</h2>
+      <div id="flags"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
