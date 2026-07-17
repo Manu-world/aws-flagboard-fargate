@@ -1,0 +1,17 @@
+aws_region   = "us-east-1"
+project_name = "flagboard"
+environment  = "dev"
+
+# Optional overrides
+# container_image_tag = "latest"
+# ecs_desired_count   = 2
+# db_multi_az         = false
+
+github_org  = "Manu-world"
+github_repo = "aws-flagboard-fargate"
+
+# Set false if this AWS account already has a GitHub OIDC provider (e.g. StatusPage).
+create_github_oidc_provider = true
+
+# seed_admin_email    = "admin@example.com"
+# seed_admin_password = "ChangeMeStrongPassword1!"
