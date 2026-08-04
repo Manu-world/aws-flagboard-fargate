@@ -4,6 +4,13 @@ Resume-grade **ECS Fargate** portfolio stack: FastAPI feature-flag service with 
 
 Sibling to [StatusPage](https://github.com/Manu-world/aws-statuspage-infra) (ASG/EC2) — same delivery bar, different compute pattern.
 
+## Docs
+
+| Document | Description |
+|----------|-------------|
+| [Architecture diagram (draw.io)](docs/flagboard-architecture.drawio) | VPC 3-tier reference diagram (ALB → ECS Fargate → RDS) |
+| [Cost analysis report](docs/cost-analysis-report.md) | Always-on us-east-1 estimate (~$90/mo) with Pricing API unit rates |
+
 ## Architecture
 
 ```mermaid
