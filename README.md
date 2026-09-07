@@ -1,45 +1,18 @@
-# FlagBoard — Feature Flags on ECS Fargate
+# FlagBoard - Feature Flags on ECS Fargate
 
 Resume-grade **ECS Fargate** portfolio stack: FastAPI feature-flag service with dual auth, private tasks behind an ALB, RDS Postgres, Secrets Manager, and GitHub Actions OIDC CI/CD (no long-lived AWS keys).
 
-Sibling to [StatusPage](https://github.com/Manu-world/aws-statuspage-infra) (ASG/EC2) — same delivery bar, different compute pattern.
+Sibling to [StatusPage](https://github.com/Manu-world/aws-statuspage-infra) (ASG/EC2) - same delivery bar, different compute pattern.
 
 ## Docs
 
 | Document | Description |
 |----------|-------------|
-| [Architecture diagram (draw.io)](docs/flagboard-architecture.drawio) | VPC 3-tier reference diagram (ALB → ECS Fargate → RDS) |
 | [Cost analysis report](docs/cost-analysis-report.md) | Always-on us-east-1 estimate (~$90/mo) with Pricing API unit rates |
 
 ## Architecture
+![Architecture Diagram](docs/architecture.png)
 
-```mermaid
-flowchart TB
-  subgraph gh [GitHub]
-    CI[CI: lint test alembic]
-    CD[CD main: docker build push]
-  end
-
-  subgraph aws [AWS]
-    OIDC[OIDC deploy role]
-    ECR[ECR image]
-    ALB[ALB public]
-    ECS[ECS Fargate x2 private-app]
-    RDS[RDS Postgres private-data]
-    SM[Secrets Manager]
-    CW[CloudWatch Logs]
-  end
-
-  CI --> CD
-  CD -->|OIDC| OIDC
-  CD -->|push| ECR
-  CD -->|UpdateService| ECS
-  ALB -->|/health :8000| ECS
-  ECS --> RDS
-  ECS -->|task secrets| SM
-  ECS --> CW
-  ECR --> ECS
-```
 
 ### Dual auth
 
@@ -61,7 +34,7 @@ docker compose up --build
 - Login: http://localhost:8001/login (defaults from `.env`)  
 - Postgres published on host port **5433** (avoids clash with StatusPage on 5432)
 
-On first start, compose runs `alembic upgrade head`, then `python -m flagboard.seed`. Watch logs for `api_keys_once` — store those keys; they are not recoverable from the DB.
+On first start, compose runs `alembic upgrade head`, then `python -m flagboard.seed`. Watch logs for `api_keys_once` - store those keys; they are not recoverable from the DB.
 
 ### Smoke checks
 
@@ -85,10 +58,10 @@ curl -sf -H "X-API-Key: <dev-key-from-seed>" http://localhost:8001/api/v1/evalua
 
 ### App layout
 
-- `app/flagboard/` — FastAPI app, models, auth, static admin UI  
-- `app/alembic/` — migrations  
-- `Dockerfile` — multi-stage, non-root, port 8000  
-- `infra/terraform/` — VPC, ALB, ECS Fargate, ECR, RDS, Secrets, OIDC  
+- `app/flagboard/` - FastAPI app, models, auth, static admin UI  
+- `app/alembic/` - migrations  
+- `Dockerfile` - multi-stage, non-root, port 8000  
+- `infra/terraform/` - VPC, ALB, ECS Fargate, ECR, RDS, Secrets, OIDC  
 
 ## Migrations on ECS
 
@@ -153,13 +126,13 @@ If this AWS account already has a GitHub OIDC provider (e.g. from StatusPage), s
 
 ## API surface (admin)
 
-- `GET /health` — DB probe, 200/503  
+- `GET /health` - DB probe, 200/503  
 - `POST /api/v1/auth/login` · `POST /api/v1/auth/logout` · `GET /api/v1/auth/me`  
 - `GET|POST /api/v1/flags` · `GET /api/v1/flags/{key}/states`  
-- `PATCH /api/v1/flags/{flag}/environments/{env}` — state + audit in one transaction  
+- `PATCH /api/v1/flags/{flag}/environments/{env}` - state + audit in one transaction  
 - `GET|POST /api/v1/environments`  
 - `GET /api/v1/audit-log`  
-- `GET /api/v1/evaluate` — `X-API-Key`  
+- `GET /api/v1/evaluate` - `X-API-Key`  
 
 ## License
 
